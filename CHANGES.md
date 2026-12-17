@@ -1,5 +1,13 @@
 ## audio_rating ChangeLog
 
+Current WIP
+------------
+
+
+Version 0.9.0 -- Maintenance release
+-------------------------------------
+* UPD: Dependency updates only
+
 
 Version 0.8.0 -- Admin interface improvements and dependency updates
 -------------------------------------------------------------------

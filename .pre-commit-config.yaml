@@ -1,3 +1,9 @@
+default_language_version:
+  # Pin a stable Node.js LTS version. Without this, pre-commit's nodeenv helper
+  # resolves "latest", which currently picks a prerelease (27.0.0-alpha...) that
+  # nodeenv's version parser cannot handle, crashing the commit hook.
+  node: 22.24.0
+
 repos:
   # Python backend
   - repo: https://github.com/astral-sh/ruff-pre-commit
