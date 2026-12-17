@@ -20,6 +20,8 @@ class ARBackendSettings:
         db_url = os.getenv("AR_DATABASE_URL")
         if not db_url:
             raise ValueError("AR_DATABASE_URL environment variable is not set.")
+        if db_url.startswith("postgresql://"):
+            return "postgresql+psycopg2://" + db_url.removeprefix("postgresql://")
         return db_url
 
     @property

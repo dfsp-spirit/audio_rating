@@ -9,6 +9,30 @@ def test_database_url_from_env(monkeypatch):
     assert cfg.database_url == "sqlite:///tmp.db"
 
 
+def test_database_url_uses_explicit_psycopg2_dialect(monkeypatch):
+    monkeypatch.setenv(
+        "AR_DATABASE_URL",
+        "postgresql://audiorating_user:pw@localhost:5432/audiorating_db",
+    )
+    cfg = ARBackendSettings()
+    assert (
+        cfg.database_url
+        == "postgresql+psycopg2://audiorating_user:pw@localhost:5432/audiorating_db"
+    )
+
+
+def test_database_url_preserves_explicit_dialect(monkeypatch):
+    monkeypatch.setenv(
+        "AR_DATABASE_URL",
+        "postgresql+psycopg2://audiorating_user:pw@localhost:5432/audiorating_db",
+    )
+    cfg = ARBackendSettings()
+    assert (
+        cfg.database_url
+        == "postgresql+psycopg2://audiorating_user:pw@localhost:5432/audiorating_db"
+    )
+
+
 def test_database_url_missing_raises(monkeypatch):
     monkeypatch.delenv("AR_DATABASE_URL", raising=False)
     cfg = ARBackendSettings()

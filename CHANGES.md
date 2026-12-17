@@ -7,7 +7,7 @@ Current WIP
 Version 0.9.0 -- Maintenance release
 -------------------------------------
 * UPD: Dependency updates only
-
+* FIX: pin PostgreSQL driver dialect to psycopg2 so backend works with SQLAlchemy 2.1
 
 Version 0.8.0 -- Admin interface improvements and dependency updates
 -------------------------------------------------------------------
